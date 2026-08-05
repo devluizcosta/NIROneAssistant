@@ -17,13 +17,14 @@ def select_best_samples(df):
 
     report = []
 
-    n_groups = len(df) // 5
+    GROUP_SIZE = 10
+    n_groups = len(df) // GROUP_SIZE
 
     print(f"\nEncontrados {n_groups} grupos.\n")
 
     for g in range(n_groups):
 
-        group = df.iloc[g*5:(g+1)*5].copy()
+        group = df.iloc[g*GROUP_SIZE:(g+1)*GROUP_SIZE].copy()
 
         X = group[FEATURES].values.astype(float)
 
